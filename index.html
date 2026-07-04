@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Romão Cred · Empresa Simples de Crédito</title>
+    <style>
+        /* ---------- RESET & BASE ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            line-height: 1.5;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        /* ---------- SCROLLBAR ---------- */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0c0c0c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c5a059;
+            border-radius: 8px;
+        }
+
+        /* ---------- TYPOGRAPHY & COLORS ---------- */
+        .gold {
+            color: #c5a059;
+        }
+        .gold-border {
+            border-color: #c5a059;
+        }
+        .bg-gold {
+            background-color: #c5a059;
+        }
+        .text-green {
+            color: #1b5e20;
+        }
+        .text-red {
+            color: #b71c1c;
+        }
+        .bg-dark {
+            background-color: #0c0c0c;
+        }
+
+        /* ---------- HEADER ---------- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            background: #0c0c0c;
+            border-bottom: 2px solid #c5a059;
+            border-radius: 12px 12px 0 0;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        .logo span {
+            color: #c5a059;
+        }
+        .logo small {
+            font-size: 14px;
+            font-weight: 400;
+            color: #a0a0a0;
+            letter-spacing: 1px;
+            display: block;
+        }
+
+        .header-caixa {
+            background: #1a1a1a;
+            padding: 8px 20px;
+            border-radius: 40px;
+            border: 1px solid #c5a059;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        .header-caixa span {
+            color: #c5a059;
+            margin-right: 8px;
+        }
+
+        /* ---------- CARDS / PAINÉIS ---------- */
+        .card {
+            background: #0c0c0c;
+            border: 1px solid #2a2a2a;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+        }
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #c5a059;
+            margin-bottom: 16px;
+            border-bottom: 1px solid #2a2a2a;
+            padding-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ---------- DASHBOARD ---------- */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+        }
+        .dash-item {
+            background: #111;
+            border-radius: 10px;
+            padding: 16px;
+            border-left: 4px solid #c5a059;
+        }
+        .dash-item .label {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #999;
+        }
+        .dash-item .value {
+            font-size: 26px;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+        .dash-item .value.gold {
+            color: #c5a059;
+        }
+        .dash-item .value.green {
+            color: #1b5e20;
+        }
+        .dash-item .value.red {
+            color: #b71c1c;
+        }
+
+        /* ---------- FORMS ---------- */
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 16px;
+            align-items: flex-end;
+        }
+        .form-group {
+            flex: 1 0 180px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .form-group label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #aaa;
+        }
+        .form-group input,
+        .form-group select {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: #e0e0e0;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border 0.2s;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #c5a059;
+        }
+        .form-group input[type="date"] {
+            color-scheme: dark;
+        }
+
+        .btn {
+            background: transparent;
+            border: 1px solid #c5a059;
+            color: #c5a059;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn:hover {
+            background: #c5a059;
+            color: #000;
+        }
+        .btn-primary {
+            background: #c5a059;
+            color: #000;
+            border-color: #c5a059;
+        }
+        .btn-primary:hover {
+            background: #d4b06a;
+            border-color: #d4b06a;
+        }
+        .btn-danger {
+            border-color: #b71c1c;
+            color: #b71c1c;
+        }
+        .btn-danger:hover {
+            background: #b71c1c;
+            color: #fff;
+        }
+        .btn-success {
+            border-color: #1b5e20;
+            color: #1b5e20;
+        }
+        .btn-success:hover {
+            background: #1b5e20;
+            color: #fff;
+        }
+        .btn-small {
+            padding: 4px 12px;
+            font-size: 12px;
+        }
+
+        /* ---------- LISTA DE CLIENTES / EMPRÉSTIMOS ---------- */
+        .cliente-item {
+            background: #111;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border-left: 3px solid #c5a059;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cliente-item:hover {
+            background: #1a1a1a;
+        }
+        .cliente-item .nome {
+            font-weight: 600;
+        }
+        .cliente-item .badge {
+            font-size: 12px;
+            background: #1a1a1a;
+            padding: 2px 12px;
+            border-radius: 20px;
+            color: #c5a059;
+        }
+
+        .emprestimo-card {
+            background: #111;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            border: 1px solid #2a2a2a;
+        }
+        .emprestimo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .emprestimo-header .info {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .emprestimo-header .info span {
+            font-size: 14px;
+            color: #aaa;
+        }
+        .emprestimo-header .info strong {
+            color: #e0e0e0;
+        }
+
+        /* ---------- TABELA PARCELAS ---------- */
+        .parcelas-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+        .parcelas-table th {
+            text-align: left;
+            padding: 8px 8px 8px 0;
+            color: #999;
+            font-weight: 500;
+            border-bottom: 1px solid #2a2a2a;
+        }
+        .parcelas-table td {
+            padding: 10px 8px 10px 0;
+            border-bottom: 1px solid #1a1a1a;
+            vertical-align: middle;
+        }
+        .parcelas-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .status-bolinha {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: 0.2s;
+        }
+        .status-bolinha.pendente {
+            background: #f9a825;
+        }
+        .status-bolinha.atrasado {
+            background: #b71c1c;
+        }
+        .status-bolinha.pago {
+            background: #1b5e20;
+        }
+        .status-bolinha:hover {
+            transform: scale(1.15);
+            border-color: #c5a059;
+        }
+
+        .juros-acoes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+        .juros-acoes input {
+            width: 70px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: #e0e0e0;
+            padding: 4px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        .juros-acoes input:focus {
+            border-color: #c5a059;
+            outline: none;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal {
+            background: #0c0c0c;
+            border: 1px solid #c5a059;
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+        }
+        .modal h3 {
+            color: #c5a059;
+            margin-bottom: 16px;
+        }
+        .modal .form-group {
+            margin-bottom: 12px;
+        }
+        .modal .btn-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        /* ---------- BALANCETE ---------- */
+        .balancete-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .balancete-item {
+            background: #111;
+            padding: 16px;
+            border-radius: 8px;
+        }
+        .balancete-item .label {
+            font-size: 13px;
+            color: #999;
+        }
+        .balancete-item .value {
+            font-size: 22px;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            .dashboard-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .form-row {
+                flex-direction: column;
+            }
+            .form-group {
+                flex: 1 1 auto;
+                width: 100%;
+            }
+            .parcelas-table {
+                font-size: 12px;
+            }
+            .balancete-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 480px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ---------- UTILITIES ---------- */
+        .flex {
+            display: flex;
+        }
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .gap-8 {
+            gap: 8px;
+        }
+        .gap-16 {
+            gap: 16px;
+        }
+        .mt-8 {
+            margin-top: 8px;
+        }
+        .mt-16 {
+            margin-top: 16px;
+        }
+        .mb-8 {
+            margin-bottom: 8px;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .w-full {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="header">
+        <div class="logo">
+            [%] ROMÃO
+            <small>Empresa Simples de Crédito</small>
+        </div>
+        <div class="header-caixa">
+            <span>💰</span> Caixa: <span id="headerCaixa">R$ 0,00</span>
+        </div>
+    </header>
+
+    <!-- ==================== DASHBOARD ==================== -->
+    <section class="card">
+        <div class="card-title">📊 Dashboard</div>
+        <div class="dashboard-grid">
+            <div class="dash-item">
+                <div class="label">Caixa</div>
+                <div class="value gold" id="dashCaixa">R$ 0,00</div>
+            </div>
+            <div class="dash-item">
+                <div class="label">Capital na Rua</div>
+                <div class="value" id="dashCapitalRua">R$ 0,00</div>
+            </div>
+            <div class="dash-item">
+                <div class="label">Retorno Esperado</div>
+                <div class="value gold" id="dashRetorno">R$ 0,00</div>
+            </div>
+            <div class="dash-item">
+                <div class="label">Lucro Projetado</div>
+                <div class="value green" id="dashLucro">R$ 0,00</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTROLE DE CAIXA ==================== -->
+    <section class="card">
+        <div class="card-title">💵 Movimentação de Caixa</div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Valor (R$)</label>
+                <input type="number" id="caixaValor" step="0.01" min="0" value="1000">
+            </div>
+            <div class="form-group" style="flex: 0 0 auto;">
+                <button class="btn btn-success" id="btnInjetar">➕ Injetar</button>
+                <button class="btn btn-danger" id="btnRetirar">➖ Retirar</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CADASTRO DE EMPRÉSTIMO ==================== -->
+    <section class="card">
+        <div class="card-title">📝 Novo Empréstimo</div>
+        <form id="formEmprestimo" class="form-row">
+            <div class="form-group">
+                <label>Nome do Cliente</label>
+                <input type="text" id="nomeCliente" placeholder="Ex: João Silva" required>
+            </div>
+            <div class="form-group">
+                <label>Capital (R$)</label>
+                <input type="number" id="capital" step="0.01" min="0" required>
+            </div>
+            <div class="form-group">
+                <label>Qtd Parcelas</label>
+                <input type="number" id="qtdParcelas" min="1" required>
+            </div>
+            <div class="form-group">
+                <label>Valor Total das Parcelas (R$)</label>
+                <input type="number" id="valorTotal" step="0.01" min="0" required>
+            </div>
+            <div class="form-group">
+                <label>Data de Início</label>
+                <input type="date" id="dataInicio" required>
+            </div>
+            <div class="form-group">
+                <label>Intervalo</label>
+                <select id="intervalo">
+                    <option value="diario">Diário</option>
+                    <option value="semanal" selected>Semanal</option>
+                    <option value="quinzenal">Quinzenal</option>
+                    <option value="mensal">Mensal</option>
+                </select>
+            </div>
+            <div class="form-group" style="flex: 0 0 auto; justify-content: flex-end;">
+                <button type="submit" class="btn btn-primary">➕ Criar Empréstimo</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- ==================== LISTA DE CLIENTES / EMPRÉSTIMOS ==================== -->
+    <section class="card">
+        <div class="card-title">📋 Empréstimos Ativos</div>
+        <div id="listaClientes">
+            <p style="color: #666;">Nenhum cliente cadastrado.</p>
+        </div>
+    </section>
+
+    <!-- ==================== BALANCETE DE JUROS ==================== -->
+    <section class="card" id="balanceteContainer">
+        <div class="card-title">📈 Balancete de Juros</div>
+        <div id="balanceteContent">
+            <p style="color: #666;">Selecione um empréstimo para visualizar.</p>
+        </div>
+    </section>
+
+    <!-- ==================== MODAL EDITAR JUROS ==================== -->
+    <div class="modal-overlay" id="modalJuros">
+        <div class="modal">
+            <h3>✏️ Editar Juros / Ajustar Parcela</h3>
+            <div id="modalInfo" style="margin-bottom: 12px; font-size: 14px; color: #aaa;"></div>
+            <div class="form-group">
+                <label>Novo Valor Total da Parcela (R$)</label>
+                <input type="number" id="modalNovoValor" step="0.01" min="0">
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-danger" id="modalZerar">Zerar Juros</button>
+                <button class="btn btn-primary" id="modalAplicar">Aplicar Novo Valor</button>
+                <button class="btn" id="modalFechar">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script>
+        // ================================================================
+        //  ESTADO GLOBAL
+        // ================================================================
+        let data = {
+            caixa: 0,
+            clientes: [] // { id, nome, emprestimos: [ { id, capital, qtdParcelas, valorTotal, dataInicio, intervalo, parcelas: [ { id, numero, dataVencimento, valorBase, valorAtual, status, jurosExtras } ] } ] }
+        };
+
+        // ================================================================
+        //  IDs
+        // ================================================================
+        let clienteIdCounter = 0;
+        let emprestimoIdCounter = 0;
+        let parcelaIdCounter = 0;
+
+        // ================================================================
+        //  PERSISTÊNCIA
+        // ================================================================
+        function salvarDados() {
+            localStorage.setItem('romaoCredData', JSON.stringify(data));
+        }
+
+        function carregarDados() {
+            const stored = localStorage.getItem('romaoCredData');
+            if (stored) {
+                try {
+                    const parsed = JSON.parse(stored);
+                    data = parsed;
+                    // Recontar IDs para evitar colisões (opcional)
+                    // Mas podemos apenas continuar.
+                } catch (e) {
+                    console.warn('Erro ao carregar dados, usando estado inicial.');
+                }
+            }
+        }
+
+        // ================================================================
+        //  UTILITÁRIOS
+        // ================================================================
+        function formatarMoeda(valor) {
+            return 'R$ ' + valor.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+
+        function gerarId(prefix) {
+            return prefix + '_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
+        }
+
+        function obterDiasIntervalo(intervalo) {
+            switch (intervalo) {
+                case 'diario':
+                    return 1;
+                case 'semanal':
+                    return 7;
+                case 'quinzenal':
+                    return 15;
+                case 'mensal':
+                    return 30; // aproximação
+                default:
+                    return 7;
+            }
+        }
+
+        function adicionarDias(dataStr, dias) {
+            const d = new Date(dataStr);
+            d.setDate(d.getDate() + dias);
+            return d.toISOString().split('T')[0];
+        }
+
+        function getDiaSemana(dataStr) {
+            const dias = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+            const d = new Date(dataStr);
+            return dias[d.getDay()];
+        }
+
+        function diasAtraso(dataVencimento) {
+            const hoje = new Date();
+            hoje.setHours(0, 0, 0, 0);
+            const venc = new Date(dataVencimento);
+            venc.setHours(0, 0, 0, 0);
+            const diff = Math.floor((hoje - venc) / (1000 * 60 * 60 * 24));
+            return Math.max(0, diff);
+        }
+
+        // ================================================================
+        //  RENDERIZAÇÃO
+        // ================================================================
+        function renderizarTudo() {
+            renderizarHeader();
+            renderizarDashboard();
+            renderizarListaClientes();
+            renderizarBalancete();
+        }
+
+        function renderizarHeader() {
+            document.getElementById('headerCaixa').textContent = formatarMoeda(data.caixa);
+        }
+
+        function renderizarDashboard() {
+            let capitalRua = 0;
+            let retornoEsperado = 0;
+            let lucroProjetado = 0;
+
+            data.clientes.forEach(cliente => {
+                cliente.emprestimos.forEach(emp => {
+                    // Capital na rua: soma dos capitais dos empréstimos que ainda têm parcelas não pagas
+                    const temPendente = emp.parcelas.some(p => p.status !== 'pago');
+                    if (temPendente) {
+                        capitalRua += emp.capital;
+                    }
+                    // Retorno esperado: soma do valor total das parcelas (incluindo juros) de todas as parcelas não pagas
+                    emp.parcelas.forEach(p => {
+                        if (p.status !== 'pago') {
+                            retornoEsperado += p.valorAtual;
+                        }
+                    });
+                });
+            });
+
+            // Lucro projetado: retorno esperado - capital na rua (juros totais esperados)
+            lucroProjetado = retornoEsperado - capitalRua;
+
+            document.getElementById('dashCaixa').textContent = formatarMoeda(data.caixa);
+            document.getElementById('dashCapitalRua').textContent = formatarMoeda(capitalRua);
+            document.getElementById('dashRetorno').textContent = formatarMoeda(retornoEsperado);
+            document.getElementById('dashLucro').textContent = formatarMoeda(lucroProjetado);
+        }
+
+        function renderizarListaClientes() {
+            const container = document.getElementById('listaClientes');
+            if (data.clientes.length === 0) {
+                container.innerHTML = '<p style="color: #666;">Nenhum cliente cadastrado.</p>';
+                return;
+            }
+
+            let html = '';
+            data.clientes.forEach((cliente, idxCliente) => {
+                html += `<div class="cliente-item" onclick="toggleCliente('${cliente.id}')">
+                            <span class="nome">${cliente.nome}</span>
+                            <span class="badge">${cliente.emprestimos.length} empréstimo(s)</span>
+                        </div>`;
+                // Empréstimos do cliente
+                cliente.emprestimos.forEach((emp, idxEmp) => {
+                    const collapsed = emp._collapsed !== undefined ? emp._collapsed : false;
+                    html += `<div id="emp-${emp.id}" style="padding-left: 24px; ${collapsed ? 'display:none;' : ''}">`;
+                    html += `<div class="emprestimo-card">`;
+                    html += `<div class="emprestimo-header">
+                                <div class="info">
+                                    <span><strong>Capital:</strong> ${formatarMoeda(emp.capital)}</span>
+                                    <span><strong>Parcelas:</strong> ${emp.qtdParcelas}</span>
+                                    <span><strong>Total:</strong> ${formatarMoeda(emp.valorTotal)}</span>
+                                    <span><strong>Início:</strong> ${emp.dataInicio}</span>
+                                    <span><strong>Intervalo:</strong> ${emp.intervalo}</span>
+                                </div>
+                                <div>
+                                    <button class="btn btn-danger btn-small" onclick="excluirEmprestimo('${cliente.id}','${emp.id}')">🗑 Excluir</button>
+                                </div>
+                            </div>`;
+                    // Tabela de parcelas
+                    html += `<table class="parcelas-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Vencimento</th>
+                                        <th>Dia</th>
+                                        <th>Valor</th>
+                                        <th>Status</th>
+                                        <th>Juros / Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody>`;
+                    emp.parcelas.forEach((parcela, idxParcela) => {
+                        const statusClass = parcela.status;
+                        const statusLabel = statusClass.charAt(0).toUpperCase() + statusClass.slice(1);
+                        html += `<tr>
+                                    <td>${parcela.numero}</td>
+                                    <td>${parcela.dataVencimento}</td>
+                                    <td>${getDiaSemana(parcela.dataVencimento)}</td>
+                                    <td>${formatarMoeda(parcela.valorAtual)}</td>
+                                    <td>
+                                        <span class="status-bolinha ${statusClass}" 
+                                              onclick="toggleStatus('${cliente.id}','${emp.id}','${parcela.id}')"
+                                              title="${statusLabel}"></span>
+                                    </td>
+                                    <td>
+                                        <div class="juros-acoes">
+                                            <button class="btn btn-small btn-success" onclick="aplicarJurosComposto('${cliente.id}','${emp.id}','${parcela.id}',0.02)">+2%</button>
+                                            <button class="btn btn-small btn-success" onclick="aplicarJurosComposto('${cliente.id}','${emp.id}','${parcela.id}',0.05)">+5%</button>
+                                            <input type="number" id="fixo-${parcela.id}" placeholder="R$" step="0.01" min="0" style="width:60px;">
+                                            <button class="btn btn-small btn-primary" onclick="addJurosFixo('${cliente.id}','${emp.id}','${parcela.id}')">Add</button>
+                                            <button class="btn btn-small" onclick="abrirModalJuros('${cliente.id}','${emp.id}','${parcela.id}')">✏️</button>
+                                        </div>
+                                    </td>
+                                </tr>`;
+                    });
+                    html += `</tbody></table>`;
+                    html += `</div></div>`;
+                });
+            });
+            container.innerHTML = html;
+        }
+
+        function renderizarBalancete() {
+            const container = document.getElementById('balanceteContent');
+            // Tentar encontrar o primeiro empréstimo para exibir (ou manter seleção)
+            // Vamos exibir todos os clientes/empréstimos com totais
+            if (data.clientes.length === 0) {
+                container.innerHTML = '<p style="color: #666;">Nenhum empréstimo para balancete.</p>';
+                return;
+            }
+
+            let html = '';
+            data.clientes.forEach(cliente => {
+                cliente.emprestimos.forEach(emp => {
+                    let jurosInicial = emp.valorTotal - emp.capital;
+                    let jurosAtraso = 0;
+                    emp.parcelas.forEach(p => {
+                        jurosAtraso += (p.valorAtual - p.valorBase);
+                    });
+                    html += `<div style="background:#111; border-radius:8px; padding:12px 16px; margin-bottom:8px; border-left:3px solid #c5a059;">
+                                <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                                    <strong>${cliente.nome}</strong>
+                                    <span>Capital: ${formatarMoeda(emp.capital)}</span>
+                                    <span>Juros Inicial: ${formatarMoeda(jurosInicial)}</span>
+                                    <span style="color:#c5a059;">Juros de Atraso: ${formatarMoeda(jurosAtraso)}</span>
+                                    <span>Total Parcelas: ${formatarMoeda(emp.valorTotal + jurosAtraso)}</span>
+                                </div>
+                            </div>`;
+                });
+            });
+            container.innerHTML = html;
+        }
+
+        // ================================================================
+        //  TOGGLE CLIENTE (expande/recolhe empréstimos)
+        // ================================================================
+        function toggleCliente(clienteId) {
+            const cliente = data.clientes.find(c => c.id === clienteId);
+            if (!cliente) return;
+            cliente.emprestimos.forEach(emp => {
+                const el = document.getElementById(`emp-${emp.id}`);
+                if (el) {
+                    const isHidden = el.style.display === 'none';
+                    el.style.display = isHidden ? '' : 'none';
+                    emp._collapsed = !isHidden;
+                }
+            });
+        }
+
+        // ================================================================
+        //  GERENCIAR EMPRÉSTIMOS
+        // ================================================================
+        function criarEmprestimo(event) {
+            event.preventDefault();
+
+            const nome = document.getElementById('nomeCliente').value.trim();
+            const capital = parseFloat(document.getElementById('capital').value);
+            const qtdParcelas = parseInt(document.getElementById('qtdParcelas').value);
+            const valorTotal = parseFloat(document.getElementById('valorTotal').value);
+            const dataInicio = document.getElementById('dataInicio').value;
+            const intervalo = document.getElementById('intervalo').value;
+
+            if (!nome || isNaN(capital) || isNaN(qtdParcelas) || isNaN(valorTotal) || !dataInicio) {
+                alert('Preencha todos os campos corretamente.');
+                return;
+            }
+            if (qtdParcelas <= 0 || capital <= 0 || valorTotal <= 0) {
+                alert('Valores devem ser positivos.');
+                return;
+            }
+            if (valorTotal < capital) {
+                alert('O valor total das parcelas não pode ser menor que o capital.');
+                return;
+            }
+
+            // Verificar se cliente já existe
+            let cliente = data.clientes.find(c => c.nome.toLowerCase() === nome.toLowerCase());
+            if (!cliente) {
+                cliente = {
+                    id: gerarId('cli'),
+                    nome: nome,
+                    emprestimos: []
+                };
+                data.clientes.push(cliente);
+            }
+
+            const valorBase = valorTotal / qtdParcelas;
+            const intervaloDias = obterDiasIntervalo(intervalo);
+            const parcelas = [];
+            let dataCorrente = dataInicio;
+            for (let i = 0; i < qtdParcelas; i++) {
+                // A data de vencimento é dataInicio + (i+1)*intervalo? Ou dataInicio + i*intervalo?
+                // Vamos fazer: a primeira parcela vence após 1 intervalo.
+                const dataVenc = adicionarDias(dataInicio, (i + 1) * intervaloDias);
+                parcelas.push({
+                    id: gerarId('par'),
+                    numero: i + 1,
+                    dataVencimento: dataVenc,
+                    valorBase: valorBase,
+                    valorAtual: valorBase,
+                    status: 'pendente', // 'pendente', 'atrasado', 'pago'
+                    jurosExtras: 0
+                });
+            }
+
+            const emprestimo = {
+                id: gerarId('emp'),
+                capital: capital,
+                qtdParcelas: qtdParcelas,
+                valorTotal: valorTotal,
+                dataInicio: dataInicio,
+                intervalo: intervalo,
+                parcelas: parcelas,
+                _collapsed: false
+            };
+
+            cliente.emprestimos.push(emprestimo);
+            salvarDados();
+            renderizarTudo();
+            document.getElementById('formEmprestimo').reset();
+        }
+
+        function excluirEmprestimo(clienteId, empId) {
+            if (!confirm('Excluir este empréstimo e todas as suas parcelas?')) return;
+            const cliente = data.clientes.find(c => c.id === clienteId);
+            if (!cliente) return;
+            const idx = cliente.emprestimos.findIndex(e => e.id === empId);
+            if (idx === -1) return;
+            // Remover do caixa valores de parcelas pagas?
+            const emp = cliente.emprestimos[idx];
+            emp.parcelas.forEach(p => {
+                if (p.status === 'pago') {
+                    data.caixa -= p.valorAtual;
+                }
+            });
+            cliente.emprestimos.splice(idx, 1);
+            if (cliente.emprestimos.length === 0) {
+                const idxCli = data.clientes.findIndex(c => c.id === clienteId);
+                if (idxCli !== -1) data.clientes.splice(idxCli, 1);
+            }
+            salvarDados();
+            renderizarTudo();
+        }
+
+        // ================================================================
+        //  STATUS DAS PARCELAS
+        // ================================================================
+        function toggleStatus(clienteId, empId, parcelaId) {
+            const cliente = data.clientes.find(c => c.id === clienteId);
+            if (!cliente) return;
+            const emp = cliente.emprestimos.find(e => e.id === empId);
+            if (!emp) return;
+            const parcela = emp.parcelas.find(p => p.id === parcelaId);
+            if (!parcela) return;
+
+            // Ciclo: pendente -> atrasado -> pago -> pendente
+            if (parcela.status === 'pendente') {
+                parcela.status = 'atrasado';
+            } else if (parcela.status === 'atrasado') {
+                // Se for para pago, adiciona ao caixa
+                parcela.status = 'pago';
+                data.caixa += parcela.valorAtual;
+            } else if (parcela.status === 'pago') {
+                // Desmarcar: volta para pendente e subtrai do caixa
+                parcela.status = 'pendente';
+                data.caixa -= parcela.valorAtual;
+            }
+            salvarDados();
+            renderizarTudo();
+        }
+
+        // ================================================================
+        //  JUROS COMPOSTOS
+        // ================================================================
+        function aplicarJurosComposto(clienteId, empId, parcelaId, taxa) {
+            const cliente = data.clientes.find(c => c.id === clienteId);
+            if (!cliente) return;
+            const emp = cliente.emprestimos.find(e => e.id === empId);
+            if (!emp) return;
+            const parcela = emp.parcelas.find(p => p.id === parcelaId);
+            if (!parcela) return;
+            if (parcela.status === 'pago') {
+                alert('Parcela já está paga. Não é possível aplicar juros.');
+                return;
+            }
+
+            const dias = diasAtraso(parcela.dataVencimento);
+            if (dias === 0) {
+                alert('A parcela não está atrasada. Juros compostos só se aplicam em atraso.');
+                return;
+            }
+
+            // Aplicar juros compostos sobre o valor atual
+            const valorAntigo = parcela.valorAtual;
+            const fator = Math.pow(1 + taxa, dias);
+            const novoValor = valorAntigo * fator;
+            const acrescimo = novoValor - valorAntigo;
+
+            parcela.valorAtual = novoValor;
+            parcela.jurosExtras += acrescimo;
+
+            salvarDados();
+            renderizarTudo();
+        }
+
+        // ================================================================
+        //  JUROS FIXOS
+        // ================================================================
+        function addJurosFixo(clienteId, empId, parcelaId) {
+            const input = document.getElementById(`fixo-${parcelaId}`);
+            const valor = parseFloat(input.value);
+            if (isNaN(valor) || valor <= 0) {
+                alert('Digite um valor positivo.');
+                return;
+            }
+            const cliente = data.clientes.find(c => c.id === clienteId);
+            if (!cliente) return;
+            const emp = cliente.emprestimos.find(e => e.id === empId);
+            if (!emp) return;
+            const parcela = emp.parcelas.find(p => p.id === parcelaId);
+            if (!parcela) return;
+            if (parcela.status === 'pago') {
+                alert('Parcela já está paga. Não é possível adicionar juros.');
+                return;
+            }
+
+            parcela.valorAtual += valor;
+            parcela.jurosExtras += valor;
+            input.value = '';
+            salvarDados();
+            renderizarTudo();
+        }
+
+        // ================================================================
+        //  MODAL EDITAR JUROS
+        // ================================================================
+        let modalClienteId, modalEmpId, modalParcelaId;
+
+        function abrirModalJuros(clienteId, empId, parcelaId) {
+            modalClienteId = clienteId;
+            modalEmpId = empId;
+            modalParcelaId = parcelaId;
+
+            const cliente = data.clientes.find(c => c.id === clienteId);
+            if (!cliente) return;
+            const emp = cliente.emprestimos.find(e => e.id === empId);
+            if (!emp) return;
+            const parcela = emp.parcelas.find(p => p.id === parcelaId);
+            if (!parcela) return;
+
+            document.getElementById('modalInfo').innerHTML =
+                `Parcela #${parcela.numero} · Valor atual: ${formatarMoeda(parcela.valorAtual)} · Base: ${formatarMoeda(parcela.valorBase)} · Juros extras: ${formatarMoeda(parcela.jurosExtras)}`;
+            document.getElementById('modalNovoValor').value = parcela.valorAtual.toFixed(2);
+            document.getElementById('modalJuros').classList.add('active');
+        }
+
+        document.getElementById('modalFechar').addEventListener('click', () => {
+            document.getElementById('modalJuros').classList.remove('active');
+        });
+
+        document.getElementById('modalZerar').addEventListener('click', () => {
+            if (!modalClienteId) return;
+            const cliente = data.clientes.find(c => c.id === modalClienteId);
+            if (!cliente) return;
+            const emp = cliente.emprestimos.find(e => e.id === modalEmpId);
+            if (!emp) return;
+            const parcela = emp.parcelas.find(p => p.id === modalParcelaId);
+            if (!parcela) return;
+
+            // Se estava paga, ajustar caixa? Melhor não mexer, apenas zerar juros.
+            // Mas se estava paga, o valor já foi adicionado ao caixa. Zerar juros reduziria o valor, mas o caixa já tem o valor antigo.
+            // Vamos permitir zerar apenas se não estiver paga, ou avisar.
+            if (parcela.status === 'pago') {
+                alert('Parcela já está paga. Para zerar juros, primeiro desmarque como paga.');
+                return;
+            }
+
+            parcela.valorAtual = parcela.valorBase;
+            parcela.jurosExtras = 0;
+            salvarDados();
+            renderizarTudo();
+            document.getElementById('modalJuros').classList.remove('active');
+        });
+
+        document.getElementById('modalAplicar').addEventListener('click', () => {
+            if (!modalClienteId) return;
+            const novoValor = parseFloat(document.getElementById('modalNovoValor').value);
+            if (isNaN(novoValor) || novoValor < 0) {
+                alert('Digite um valor válido.');
+                return;
+            }
+            const cliente = data.clientes.find(c => c.id === modalClienteId);
+            if (!cliente) return;
+            const emp = cliente.emprestimos.find(e => e.id === modalEmpId);
+            if (!emp) return;
+            const parcela = emp.parcelas.find(p => p.id === modalParcelaId);
+            if (!parcela) return;
+
+            if (parcela.status === 'pago') {
+                alert('Parcela já está paga. Para alterar o valor, desmarque como paga primeiro.');
+                return;
+            }
+
+            const diff = novoValor - parcela.valorBase;
+            parcela.valorAtual = novoValor;
+            parcela.jurosExtras = diff;
+            salvarDados();
+            renderizarTudo();
+            document.getElementById('modalJuros').classList.remove('active');
+        });
+
+        // ================================================================
+        //  CONTROLE DE CAIXA
+        // ================================================================
+        document.getElementById('btnInjetar').addEventListener('click', () => {
+            const valor = parseFloat(document.getElementById('caixaValor').value);
+            if (isNaN(valor) || valor <= 0) {
+                alert('Digite um valor positivo.');
+                return;
+            }
+            data.caixa += valor;
+            salvarDados();
+            renderizarTudo();
+        });
+
+        document.getElementById('btnRetirar').addEventListener('click', () => {
+            const valor = parseFloat(document.getElementById('caixaValor').value);
+            if (isNaN(valor) || valor <= 0) {
+                alert('Digite um valor positivo.');
+                return;
+            }
+            if (valor > data.caixa) {
+                alert('Saldo insuficiente no caixa.');
+                return;
+            }
+            data.caixa -= valor;
+            salvarDados();
+            renderizarTudo();
+        });
+
+        // ================================================================
+        //  SUBMISSÃO DO FORMULÁRIO
+        // ================================================================
+        document.getElementById('formEmprestimo').addEventListener('submit', criarEmprestimo);
+
+        // ================================================================
+        //  INICIALIZAÇÃO
+        // ================================================================
+        carregarDados();
+
+        // Se não houver dados, criar alguns exemplos?
+        if (data.clientes.length === 0 && data.caixa === 0) {
+            // Dados iniciais de exemplo
+            data.caixa = 5000;
+
+            const clienteEx = {
+                id: gerarId('cli'),
+                nome: 'Maria Oliveira',
+                emprestimos: [{
+                    id: gerarId('emp'),
+                    capital: 2000,
+                    qtdParcelas: 4,
+                    valorTotal: 2400,
+                    dataInicio: '2026-01-10',
+                    intervalo: 'semanal',
+                    parcelas: [
+                        { id: gerarId('par'), numero: 1, dataVencimento: '2026-01-17', valorBase: 600,
+                            valorAtual: 600, status: 'pendente', jurosExtras: 0 },
+                        { id: gerarId('par'), numero: 2, dataVencimento: '2026-01-24', valorBase: 600,
+                            valorAtual: 600, status: 'pendente', jurosExtras: 0 },
+                        { id: gerarId('par'), numero: 3, dataVencimento: '2026-01-31', valorBase: 600,
+                            valorAtual: 600, status: 'pendente', jurosExtras: 0 },
+                        { id: gerarId('par'), numero: 4, dataVencimento: '2026-02-07', valorBase: 600,
+                            valorAtual: 600, status: 'pendente', jurosExtras: 0 }
+                    ],
+                    _collapsed: false
+                }]
+            };
+            data.clientes.push(clienteEx);
+            salvarDados();
+        }
+
+        renderizarTudo();
+    </script>
+</body>
+</html>
